@@ -8,7 +8,7 @@ Kick-Tracker für Mythic+ (WoW Midnight). Dieses Repo enthält das Addon und die
 data/season.json  ──(du bearbeitest im Browser)──►  Release-Workflow
                                                      ├─ prüft die Daten
                                                      ├─ baut SeasonData.lua
-                                                     ├─ setzt eine neue Version (z. B. 1.2.0-d202612060815)
+                                                     ├─ setzt eine neue Version (z. B. 1.0.1)
                                                      └─ lädt sie auf CurseForge hoch
 Season-Check (jeden Mittwoch, automatisch)
   ├─ fragt Raider.IO nach den Dungeons der aktuellen Season

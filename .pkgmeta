@@ -9,5 +9,5 @@ ignore:
   - .pr-body.md
 
 manual-changelog:
-  filename: CHANGELOG.md
+  filename: RELEASE_NOTES.md
   markup-type: markdown

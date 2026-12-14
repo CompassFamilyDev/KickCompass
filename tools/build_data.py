@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -139,18 +140,40 @@ def write_lua(data, dungeons, stamp):
     OUT.write_text(text, encoding="utf-8")
 
 
-def bump_toc(stamp_compact):
-    base = VERSION.read_text(encoding="utf-8").strip() if VERSION.exists() else "1.0.0"
-    version = f"{base}-d{stamp_compact}"
-    toc = TOC.read_text(encoding="utf-8")
-    toc = re.sub(r"^## Version: .*$", f"## Version: {version}", toc, flags=re.M)
-    TOC.write_text(toc, encoding="utf-8")
-    return version
+def parse_version(text):
+    """"1.2.3" or "v1.2.3" (old tags end in -d<date>) -> (1, 2, 3), else None."""
+    m = re.match(r"^v?(\d+)\.(\d+)\.(\d+)(?:-d\d+)?$", text.strip())
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def next_version(bump="patch"):
+    """Raise the highest released tag by patch, minor or major. A higher number in VERSION wins."""
+    tags = subprocess.run(["git", "tag", "--list", "v*"], cwd=ROOT, check=True,
+                          capture_output=True, text=True).stdout.split()
+    released = [v for v in map(parse_version, tags) if v]
+    text = VERSION.read_text(encoding="utf-8") if VERSION.exists() else "1.0.0"
+    wanted = parse_version(text)
+    if not wanted:
+        sys.exit(f"Fehler in VERSION: '{text.strip()}' ist keine Version wie 1.2.3")
+    if released:
+        major, minor, patch = max(released)
+        raised = {"patch": (major, minor, patch + 1),
+                  "minor": (major, minor + 1, 0),
+                  "major": (major + 1, 0, 0)}[bump]
+        wanted = max(wanted, raised)
+    return "%d.%d.%d" % wanted
+
+
+def bump_toc(version):
+    toc = TOC.read_bytes().decode("utf-8")
+    toc = re.sub(r"^## Version: [^\r\n]*", f"## Version: {version}", toc, flags=re.M)
+    TOC.write_bytes(toc.encode("utf-8"))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", action="store_true", help="also write a new version into KickCompass.toc")
+    ap.add_argument("--bump", choices=("patch", "minor", "major"), default="patch")
     args = ap.parse_args()
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -166,7 +189,8 @@ def main():
     print(f"SeasonData.lua: {len(dungeons)} Dungeons, {n_sp} Zauber")
 
     if args.release:
-        version = bump_toc(now.strftime("%Y%m%d%H%M"))
+        version = next_version(args.bump)
+        bump_toc(version)
         print(f"version={version}")
         out = ROOT / ".version"
         out.write_text(version, encoding="utf-8")
