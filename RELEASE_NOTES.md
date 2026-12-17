@@ -1,3 +1,3 @@
-# KickCompass v1.0.1
+# KickCompass v1.0.2
 
-- Fixed version numbers / Versionsnummern korrigiert
+- Author is now CompassFamilyDev / Autor ist jetzt CompassFamilyDev

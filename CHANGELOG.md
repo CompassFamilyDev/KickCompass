@@ -1,5 +1,9 @@
 # KickCompass Changelog
 
+## v1.0.2 (2026-12-17)
+
+- Author is now CompassFamilyDev / Autor ist jetzt CompassFamilyDev
+
 ## v1.0.1 (2026-12-14)
 
 - Fixed version numbers / Versionsnummern korrigiert
