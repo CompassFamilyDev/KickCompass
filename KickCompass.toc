@@ -11,7 +11,7 @@
 ## Notes-koKR: 쐐기용 파티 차단 추적기, 한밤 애드온 규칙에 맞춰 제작.
 ## Notes-zhCN: 史诗钥石队伍打断监控，按至暗之夜插件规则打造。
 ## Notes-zhTW: 傳奇鑰石隊伍斷法監控，依照至暗之夜插件規則打造。
-## Author: streamontobi
+## Author: CompassFamilyDev
 ## Category: CompassFamily
 ## Version: 1.0.1
 ## IconTexture: Interface\Icons\Ability_Kick
