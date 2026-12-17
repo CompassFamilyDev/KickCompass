@@ -160,8 +160,7 @@ function List:Build()
     self:SetMovable(true)
     self:EnableMouse(true)
     self:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-    self:SetBackdropColor(0, 0, 0, 0.6)
-    self:SetBackdropBorderColor(0, 0, 0, 0.9)
+    ns.ApplyFrameStyle(self, 0.6 / 0.35)
     self.rows = {}
 
     local h = CreateFrame("Frame", nil, self, "BackdropTemplate")

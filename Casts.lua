@@ -641,8 +641,7 @@ end
 function ns.InitCasts()
     Casts.rows = {}
     Casts:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-    Casts:SetBackdropColor(0, 0, 0, 0.35)
-    Casts:SetBackdropBorderColor(0, 0, 0, 0.9)
+    ns.ApplyFrameStyle(Casts)
     Casts:SetFrameStrata("MEDIUM")
     Casts:Layout()
 

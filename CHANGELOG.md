@@ -1,5 +1,9 @@
 # KickCompass Changelog
 
+## v1.0.3 (2026-12-17)
+
+- Background and border colour/opacity are now adjustable in the options (all panels) / Hintergrund- und Rahmenfarbe samt Deckkraft sind jetzt in den Optionen einstellbar (alle Fenster)
+
 ## v1.0.2 (2026-12-17)
 
 - Author is now CompassFamilyDev / Autor ist jetzt CompassFamilyDev

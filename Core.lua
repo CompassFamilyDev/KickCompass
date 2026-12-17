@@ -53,10 +53,35 @@ local DEFAULTS = {
     alarmPoint     = { "CENTER", "CENTER", 0, 150 },
     -- 1.2: colours, dungeon kick list
     colors         = {},
+    -- 1.3: frame style (r, g, b, a)
+    bgColor        = { 0, 0, 0, 0.35 },
+    borderColor    = { 0, 0, 0, 0.9 },
     listAuto       = true,
     listHideCombat = true,
     listPoint      = { "LEFT", "LEFT", 40, 60 },
 }
+
+-- Frame background / border (user configurable, shared by all panels)
+function ns.StyleColors()
+    local db = ns.db or {}
+    local bg, bd = db.bgColor or { 0, 0, 0, 0.35 }, db.borderColor or { 0, 0, 0, 0.9 }
+    return bg, bd
+end
+
+-- bgScale: list window is a bit denser than the tracker (keeps its old look)
+function ns.ApplyFrameStyle(frame, bgBoost)
+    if not frame or not frame.SetBackdropColor then return end
+    local bg, bd = ns.StyleColors()
+    local a = (bg[4] or 0.35) * (bgBoost or 1)
+    frame:SetBackdropColor(bg[1], bg[2], bg[3], math.min(a, 1))
+    frame:SetBackdropBorderColor(bd[1], bd[2], bd[3], bd[4] or 0.9)
+end
+
+function ns.ApplyAllFrameStyles()
+    if ns.UI then ns.ApplyFrameStyle(ns.UI) end
+    if ns.List then ns.ApplyFrameStyle(ns.List, 0.6 / 0.35) end
+    if ns.Casts then ns.ApplyFrameStyle(ns.Casts) end
+end
 
 local function CopyDefaults(src, dst)
     for k, v in pairs(src) do

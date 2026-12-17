@@ -196,6 +196,7 @@ function ns.InitOptions()
         end
         if cx + 90 > COL1 + 4 + MAXW then cx, cy = COL1 + 4, cy - 24 end
         reset:SetPoint("TOPLEFT", cx, cy + 2)
+        y = cy - 24 -- remember where the colour block ends
         reset:SetText(L.OPT_COLORS_RESET)
         local rfs = reset:GetFontString()
         reset:SetWidth(math.max(80, (rfs and rfs:GetStringWidth() or 0) + 24))
@@ -207,6 +208,71 @@ function ns.InitOptions()
         refreshers[#refreshers + 1] = function()
             for _, sw in ipairs(swatches) do sw.tex:SetColorTexture(Get(sw.key)) end
         end
+    end
+
+    -- frame style: background + border colour and opacity
+    y = y - 14
+    Header(L.OPT_H_FRAME, y)
+    y = y - 26
+    do
+        local function StyleSwatch(label, key, x, tipText)
+            local sw = CreateFrame("Button", nil, panel, "BackdropTemplate")
+            sw:SetSize(16, 16)
+            sw:SetPoint("TOPLEFT", x, y)
+            sw:SetBackdrop({ edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+            sw:SetBackdropBorderColor(1, 1, 1, 0.6)
+            sw.tex = sw:CreateTexture(nil, "ARTWORK")
+            sw.tex:SetPoint("TOPLEFT", 1, -1)
+            sw.tex:SetPoint("BOTTOMRIGHT", -1, 1)
+            local t = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+            t:SetPoint("LEFT", sw, "RIGHT", 5, 0)
+            t:SetText(label)
+            local function Paint()
+                local c = ns.db[key]
+                sw.tex:SetColorTexture(c[1], c[2], c[3], c[4] or 1)
+            end
+            local function Set(r, g, b, a)
+                ns.db[key] = { r, g, b, a }
+                Paint()
+                ns.ApplyAllFrameStyles()
+            end
+            sw:SetScript("OnClick", function()
+                local c = ns.db[key]
+                local r, g, b, a = c[1], c[2], c[3], c[4] or 1
+                ColorPickerFrame:SetupColorPickerAndShow({
+                    r = r, g = g, b = b, opacity = a, hasOpacity = true,
+                    swatchFunc = function()
+                        local nr, ng, nb = ColorPickerFrame:GetColorRGB()
+                        local na = ColorPickerFrame.GetColorAlpha and ColorPickerFrame:GetColorAlpha() or a
+                        Set(nr, ng, nb, na)
+                    end,
+                    opacityFunc = function()
+                        local nr, ng, nb = ColorPickerFrame:GetColorRGB()
+                        local na = ColorPickerFrame.GetColorAlpha and ColorPickerFrame:GetColorAlpha() or a
+                        Set(nr, ng, nb, na)
+                    end,
+                    cancelFunc = function(prev)
+                        Set(prev.r, prev.g, prev.b, prev.a or prev.opacity or a)
+                    end,
+                })
+            end)
+            Tooltip(sw, label, tipText)
+            refreshers[#refreshers + 1] = Paint
+            return sw
+        end
+        StyleSwatch(L.OPT_BG, "bgColor", COL1 + 4, L.TIP_BG)
+        StyleSwatch(L.OPT_BORDER, "borderColor", COL2, L.TIP_BORDER)
+        local reset = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+        reset:SetText(L.OPT_COLORS_RESET)
+        local rfs = reset:GetFontString()
+        reset:SetSize(math.max(80, (rfs and rfs:GetStringWidth() or 0) + 24), 20)
+        reset:SetPoint("TOPLEFT", COL1 + 4, y - 26)
+        reset:SetScript("OnClick", function()
+            ns.db.bgColor = { 0, 0, 0, 0.35 }
+            ns.db.borderColor = { 0, 0, 0, 0.9 }
+            for _, f in ipairs(refreshers) do f() end
+            ns.ApplyAllFrameStyles()
+        end)
     end
 
     panel:SetScript("OnShow", function()

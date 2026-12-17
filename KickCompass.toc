@@ -13,7 +13,7 @@
 ## Notes-zhTW: 傳奇鑰石隊伍斷法監控，依照至暗之夜插件規則打造。
 ## Author: CompassFamilyDev
 ## Category: CompassFamily
-## Version: 1.0.2
+## Version: 1.0.3
 ## IconTexture: Interface\Icons\Ability_Kick
 ## SavedVariables: KickCompassDB
 ## X-Curse-Project-ID: 1859286 
