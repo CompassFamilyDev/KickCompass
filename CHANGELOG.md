@@ -1,5 +1,9 @@
 # KickCompass Changelog
 
+## v1.0.4 (2026-12-24)
+
+- Updated license and interface number / Lizenz und Interface-Nummer aktualisiert
+
 ## v1.0.3 (2026-12-17)
 
 - Small improvements and fixes / Kleine Verbesserungen und Fehlerbehebungen

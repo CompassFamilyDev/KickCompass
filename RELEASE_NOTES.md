@@ -1,3 +1,3 @@
-# KickCompass v1.0.3
+# KickCompass v1.0.4
 
-- Small improvements and fixes / Kleine Verbesserungen und Fehlerbehebungen
+- Updated license and interface number / Lizenz und Interface-Nummer aktualisiert
